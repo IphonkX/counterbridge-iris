@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterBridge, two-way counter communication in ASL</title>
+<meta name="description" content="CounterBridge turns ASL into large readable text for service staff, and staff replies into signing avatar video, using the Sign-Speak IRIS 5 API.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>CounterBridge</h1>
+  <p class="tag">A Deaf customer signs. Staff read it. Staff type a reply. The customer sees it signed back.</p>
+  <p id="mode" role="status">Checking API connection…</p>
+</header>
+<main>
+  <section aria-labelledby="sign-h">
+    <h2 id="sign-h">1 · Customer signs</h2>
+    <p>Record a short ASL clip with the camera, or upload a clip you have consent to use. Nothing is stored by CounterBridge, the clip goes to the Sign-Speak API for translation and the transcript lives only on this screen until you clear it.</p>
+    <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+    <div class="row">
+      <button id="camBtn" type="button">Start camera</button>
+      <button id="recBtn" type="button" disabled>Record</button>
+      <label class="upload">Upload clip <input id="file" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+    </div>
+    <p id="signStatus" role="status" aria-live="polite"></p>
+    <div id="transcript" class="big" aria-live="polite" aria-label="Translation for staff"></div>
+    <ol id="segments" aria-label="Timed segments"></ol>
+  </section>
+  <section aria-labelledby="reply-h">
+    <h2 id="reply-h">2 · Staff reply, signed back</h2>
+    <div class="row" id="quick" aria-label="Quick phrases"></div>
+    <label for="reply">Reply text</label>
+    <textarea id="reply" rows="3" maxlength="500" placeholder="Your appointment is at three. Please take a seat, we will call your number on screen."></textarea>
+    <div class="row"><button id="genBtn" type="button">Sign this reply</button></div>
+    <p id="genStatus" role="status" aria-live="polite"></p>
+    <video id="avatar" controls playsinline aria-label="Signing avatar reply"></video>
+    <div id="replyText" class="big" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="hist-h">
+    <h2 id="hist-h">Conversation on this screen</h2>
+    <ol id="history"></ol>
+    <button id="clearBtn" type="button">Clear conversation</button>
+    <p class="fine">Privacy, transcripts are kept in page memory only. Clear ends the session. CounterBridge never asks who you are.</p>
+  </section>
+</main>
+<footer><p>Built for the IRIS 5 Hackathon with the Sign-Speak API, model iris.5.glance. ASL in, English text out, English text in, signing avatar out.</p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
